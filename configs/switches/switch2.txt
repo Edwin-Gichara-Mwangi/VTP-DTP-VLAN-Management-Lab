@@ -1,0 +1,24 @@
+Switch>enable
+Switch#config t
+Enter configuration commands, one per line. End with CNTL/Z.
+Switch(config)#interface g0/2
+Switch(config-if)#switchport mode trunk
+Switch(config-if)#switchport nonegotiate
+Switch(config-if)#vtp mode client
+Setting device to VTP CLIENT mode.
+Switch(config)#interface range fa0/2 - 3
+Switch(config-if-range)#switchport mode access
+Switch(config-if-range)#switchport access vlan 30
+Switch(config-if-range)#interface fa0/1
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 10
+Switch(config-if)#interface fa0/4
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 20
+Switch(config-if)#end
+Switch#
+%SYS-5-CONFIG_I: Configured from console by console
+Switch#write
+Building configuration...
+[OK]
+Switch#

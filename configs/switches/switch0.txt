@@ -1,0 +1,25 @@
+Switch>enable
+Switch#config t
+Enter configuration commands, one per line. End with CNTL/Z.
+Switch(config)#interface g0/1
+Switch(config-if)#switchport mode trunk
+Switch(config-if)#switchport nonegotiate
+Switch(config)#vtp domain CCNA
+Changing VTP domain name from NULL to CCNA
+Switch(config)#%SW_VLAN-6-VTP_DOMAIN_NAME_CHG: VTP domain name changed to CCNA.
+Switch(config)#vlan 10
+Switch(config-vlan)#vlan 20
+Switch(config-vlan)#vlan 30
+Switch(config)#interface range fa0/1 - 2
+Switch(config-if-range)#switchport mode access
+Switch(config-if-range)#switchport access vlan 10
+Switch(config-if-range)#interface fa0/3
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 20
+Switch(config-if)#end
+Switch#
+%SYS-5-CONFIG_I: Configured from console by console
+Switch#write
+Building configuration...
+[OK]
+Switch#
